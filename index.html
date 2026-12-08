@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#242124">
+<title>光影回廊 · Motion Hall</title><meta name="description" content="沿着暖光照亮的弧形展廊，走近画框，观看短片。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23282729'/%3E%3Cpath d='M8 32V8h24v24z M13 32V13h14v19 M17 32V17h6v15' fill='none' stroke='%23e6cda1' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" as="font" href="vendor/oswald.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="hall.css">
+</head>
+<body data-view="gallery">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="mark" viewBox="0 0 32 32"><path d="M3 28V4h26v24M8 28V9h16v19M13 28V14h6v14"/></symbol>
+<symbol id="searchico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M5 12h14m-6-7 7 7-7 7"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="diag" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m8 4 13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<header class="nav">
+<button class="brand" data-go="gallery" aria-label="光影回廊，进入展厅"><svg><use href="#mark"/></svg><span>光影回廊</span></button>
+<nav class="toplinks" aria-label="页面导航"><button data-go="gallery">漫游展厅</button><button data-go="index">影片索引</button></nav>
+<div class="top-actions"><button id="searchButton" class="search-trigger" aria-label="搜索影片"><svg><use href="#searchico"/></svg><span>搜索影片</span><kbd>⌘ K</kbd></button><button id="watchlistButton" class="saved-trigger" aria-label="打开待看片单"><svg><use href="#bookmark"/></svg><span>待看</span><b id="savedCount" hidden></b></button></div>
+</header>
+<main id="gallery" aria-label="可漫游的三维视频展厅">
+<div id="room"></div><div class="vignette"></div>
+<div class="walk-controls"><button id="previous" aria-label="向后漫游"><svg><use href="#left"/></svg></button><button id="next" aria-label="向前漫游"><svg><use href="#right"/></svg></button></div>
+<div class="hero"><div class="eyebrow"><i></i><span id="kicker">短片放映展</span><em>/</em><span id="subKicker">MOVING IMAGE EXHIBITION</span></div>
+<div class="title-row"><h1 id="heroTitle">MOTION HALL</h1><button class="entry" id="mainAction"><span>浏览全部影片</span><svg><use href="#diag"/></svg></button></div></div>
+<div class="hall-side"><p id="hint">滚动或拖动，沿展廊漫游<br>点击画框，靠近作品</p><div class="switch"><button data-go="gallery" aria-current="page">展厅</button><button data-go="index">片库</button></div></div>
+<button id="floatPlay" type="button" tabindex="-1" aria-hidden="true" hidden><svg><use href="#play"/></svg>播放短片</button>
+<div id="loading" aria-live="polite">展厅载入中…</div>
+</main>
+<main id="indexView" class="page" hidden><div class="section-head"><div><div class="eyebrow"><i></i>影片索引</div><h1>FILM INDEX</h1></div><div class="index-meta"><span id="filmCount" class="metadata"></span><a class="stills-link" href="#stills">分镜与剧照<svg aria-hidden="true"><use href="#diag"/></svg></a></div></div>
+<div class="index-controls"><label class="search-field"><svg><use href="#searchico"/></svg><input type="search" id="query" placeholder="搜索片名或原文件名" aria-label="搜索片名或原文件名"></label><div class="filter" aria-label="筛选画幅"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="landscape" aria-pressed="false">横屏</button><button data-filter="portrait" aria-pressed="false">竖屏</button></div></div>
+<div id="filmGrid" class="film-grid"></div><p id="noResults" hidden>没有找到匹配的影片。试试其他片名或画幅。</p>
+<section id="stills" class="stills-section" aria-labelledby="stillsTitle"><h2 id="stillsTitle">分镜与剧照</h2><div class="plate-grid"><a class="plate" href="plates/football-storyboard.jpg" target="_blank" rel="noopener" aria-label="查看大图：女足球员 · 比赛分镜"><img src="plates/football-storyboard.jpg" alt="女足球员 · 比赛分镜" loading="lazy"><span>女足球员 · 比赛分镜<svg aria-hidden="true"><use href="#diag"/></svg></span></a><a class="plate" href="plates/park-storyboard.jpg" target="_blank" rel="noopener" aria-label="查看大图：公园自拍 · 拍摄分镜"><img src="plates/park-storyboard.jpg" alt="公园自拍 · 拍摄分镜" loading="lazy"><span>公园自拍 · 拍摄分镜<svg aria-hidden="true"><use href="#diag"/></svg></span></a><a class="plate" href="plates/carriage-portrait.jpg" target="_blank" rel="noopener" aria-label="查看大图：车厢里的回眸"><img src="plates/carriage-portrait.jpg" alt="车厢里的回眸" loading="lazy"><span>车厢里的回眸<svg aria-hidden="true"><use href="#diag"/></svg></span></a></div></section></main>
+<main id="playerView" class="page" hidden><div class="player-shell">
+<button class="back text-btn" id="playerBack"><svg><use href="#left"/></svg><span>返回展厅</span></button>
+<div class="player-layout"><div class="screen" id="screen"><video id="video" controls playsinline preload="none"></video><p id="playError" hidden>视频暂时未能载入。<button id="retry">重新载入</button></p></div>
+<section class="film-notes"><div class="eyebrow"><i></i>正在放映</div><h1 id="filmTitle"></h1><p id="filmMeta" class="metadata"></p><button class="save-film" id="saveFilm"><svg><use href="#bookmark"/></svg><span>加入待看</span></button><div class="more"><span>下一部</span><button id="nextFilm"><img alt=""><span></span><svg><use href="#chev"/></svg></button></div></section></div></div></main>
+<dialog id="drawer"><div class="drawer-inner"><div class="drawer-top"><div><div class="eyebrow"><i></i>我的片单</div><h2>待看影片</h2></div><button class="icon-btn" id="closeDrawer" aria-label="关闭片单"><svg><use href="#close"/></svg></button></div><div id="savedFilms"></div></div></dialog>
+<noscript>请打开 JavaScript 以漫游展厅和观看短片。</noscript><script type="module" src="app.js"></script>
+</body></html>
